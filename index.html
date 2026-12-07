@@ -436,6 +436,7 @@ const MINIONS = {
 };
 const RAID_TIME = 300;
 const LIVES = 3;
+const RAID_DASH_CD = 0.4;
 const SLOT = {body:'몸체', legs:'하체', weapon:'무기', head:'머리'};
 
 /* ---------- 부품 데이터 ---------- */
@@ -1413,7 +1414,7 @@ function renderStageBox(){
     sg.appendChild(b);
   }
   const S=STAGE_BASE[raidStage], [rc,rid]=D.rewards[raidStage], rp=part(rc,rid), key=raidBoss+':'+raidStage;
-  $('#stageInfo').innerHTML=`<b>${D.name}, ${STAGE_N[raidStage]} ${D.titles[raidStage]}.</b> ${D.intro} 체력 ${D.hp[raidStage]}, 장갑 ${D.armor}, 공격력 ${Math.round(S.m*100)}%, 패턴 속도 ${Math.round(S.spd*100)}%, 체력 ${Math.round(S.p2*100)}%부터 ${D.rage}. 목숨은 모두 ${LIVES}개씩이고 내 목숨을 다 잃으면 실패. 클리어 보상: <b style="display:inline">${rp.name}</b>(${SLOT[rc]}).`+
+  $('#stageInfo').innerHTML=`<b>${D.name}, ${STAGE_N[raidStage]} ${D.titles[raidStage]}.</b> ${D.intro} 체력 ${D.hp[raidStage]}, 장갑 ${D.armor}, 공격력 ${Math.round(S.m*100)}%, 패턴 속도 ${Math.round(S.spd*100)}%, 체력 ${Math.round(S.p2*100)}%부터 ${D.rage}. 목숨은 모두 ${LIVES}개씩이고 내 목숨을 다 잃으면 실패. 레이드에서는 대시 재사용 시간이 ${Math.round((1-RAID_DASH_CD)*100)}% 줄어듦. 클리어 보상: <b style="display:inline">${rp.name}</b>(${SLOT[rc]}).`+
     (unlocks[key]?` 이미 클리어함${raidRec.stages[key]?`, 최고 기록 ${fmtTime(raidRec.stages[key])}`:''}.`:'');
   $('#tagR').textContent=`${D.short} ${STAGE_N[raidStage]}`;
 }
@@ -1655,7 +1656,7 @@ function dash(f, dir){
   if(f.dashCd>0 || f.stunT>0 || f.charge) return;
   if(dir.lengthSq()<.001) return;
   f.cast=null; f.jumpY=0;
-  f.dashT=f.st.dashT; f.dashCd=1.3*f.st.dashCdMul; f.dashDir.copy(dir).setY(0).normalize();
+  f.dashT=f.st.dashT; f.dashCd=1.3*f.st.dashCdMul*(B.mode==='raid' && f.team==='A' ? RAID_DASH_CD : 1); f.dashDir.copy(dir).setY(0).normalize();
   if(f.st.cloak){ f.stealthT=2; burst(f.pos.clone().setY(1), 0x445566, 12, 3, .5); }
   burst(f.pos.clone().setY(.5), glowOf(f), 8, 4, .5);
 }
