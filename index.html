@@ -59,7 +59,8 @@ main{flex:1;min-height:0;position:relative}
   .stage{border-right:0;border-bottom:1px solid var(--line)}
   .stage .tag{font-size:20px}
   .panel{padding:14px 14px 0}
-  .panel>.modes,#aiPanel>.go{position:sticky;bottom:0;z-index:2;margin-bottom:14px;box-shadow:0 14px 0 var(--panel),0 -12px 0 var(--panel);background:var(--panel)}
+  .panel>.modes,#aiPanel>.go{position:sticky;bottom:0;z-index:2;margin-bottom:14px;box-shadow:0 14px 0 var(--panel),0 -12px 0 var(--panel)}
+  .panel>.modes{background:var(--panel)}
   .opt{min-height:52px}
   .seg button{min-height:44px}
   header.top{padding:8px 14px 6px}
@@ -94,7 +95,7 @@ main{flex:1;min-height:0;position:relative}
 .seg button{padding:8px 0}
 .go{font-size:22px;padding:14px;border:2px solid var(--ink);border-radius:6px;color:var(--accent-ink);cursor:pointer;
   background:repeating-linear-gradient(-45deg,var(--accent) 0 18px,var(--accent2) 18px 36px)}
-.go:disabled{opacity:.45;cursor:wait}
+.go:disabled{cursor:wait;background:var(--line);color:var(--muted);border-color:var(--line)}
 .ghost{font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .log{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;min-height:120px}
@@ -146,7 +147,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #tDash.cool{opacity:.45}
 #tSkill{right:calc(var(--sr) + 34px);bottom:calc(var(--sb) + 146px);width:78px;height:78px;color:var(--ink);font-size:13px;
   background:conic-gradient(var(--ink) calc(var(--cd,1)*360deg), color-mix(in srgb,var(--line) 80%,transparent) 0)}
-#tSkill span{width:calc(100% - 10px);height:calc(100% - 10px);border-radius:50%;display:grid;place-items:center;background:var(--panel);line-height:1.15;text-align:center;padding:4px}
+#tSkill span{width:calc(100% - 10px);height:calc(100% - 10px);border-radius:50%;display:grid;place-items:center;background:var(--panel);line-height:1.15;text-align:center;padding:4px;word-break:keep-all}
 #tSkill.ready span{background:var(--ink);color:var(--panel)}
 @media (max-width:560px){
   .hud{grid-template-columns:1fr 1fr;gap:10px;left:calc(env(safe-area-inset-left,0px) + 8px);right:calc(env(safe-area-inset-right,0px) + 8px)}
@@ -221,6 +222,38 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .unlock b{display:block;font-size:18px}
 @media (max-width:560px){ .trow{font-size:12px} .rhud .bmeta{font-size:12px} }
 @media (max-height:480px){ .team{padding:4px 6px;gap:2px} .rhud{gap:4px} }
+
+/* 휴대폰 가로 화면 */
+@media (orientation:landscape) and (max-height:560px){
+  header.top{display:none}
+  #build{grid-template-columns:minmax(0,1fr) minmax(300px,46%);grid-template-rows:minmax(0,1fr)}
+  .stage{border-right:1px solid var(--line);border-bottom:0}
+  .stage .tag{font-size:20px}
+  .stage .hint{left:calc(env(safe-area-inset-left,0px) + 14px)}
+  .stage .tag:not(.r){left:calc(env(safe-area-inset-left,0px) + 14px)}
+  .panel{padding:10px calc(env(safe-area-inset-right,0px) + 14px) 0 14px;gap:14px}
+  .panel>.modes,#aiPanel>.go{position:sticky;bottom:0;z-index:2;margin-bottom:10px;box-shadow:0 10px 0 var(--panel),0 -10px 0 var(--panel)}
+  .panel>.modes{background:var(--panel)}
+  .opt{min-height:48px}
+  .seg button{min-height:42px}
+  .log{min-height:0}
+  .hud .hp{max-width:320px}
+  .hud .hp.foe{justify-self:end;width:100%}
+  .rhud{flex-direction:row;align-items:flex-start;gap:10px}
+  .rhud .team{order:-1;flex:none;width:200px}
+  .rhud .boss{flex:1;max-width:520px;margin:0 auto}
+  #quit,#battle.raid #quit{top:auto;right:auto;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}
+  .center{font-size:clamp(48px,16vh,110px)}
+  #result{overflow-y:auto;align-items:start;padding:10px calc(env(safe-area-inset-right,0px) + 10px) 10px calc(env(safe-area-inset-left,0px) + 10px)}
+  .card{padding:14px 18px;gap:8px;width:min(560px,100%);margin:auto}
+  .card h2{font-size:38px}
+  .card .go{font-size:18px;padding:8px}
+  .card table.cmp th,.card table.cmp td{padding:3px 4px}
+}
+#rotTip{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 190px);width:min(320px,calc(100% - 24px));
+  background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:14px;text-align:center;pointer-events:auto;z-index:3}
+#rotTip .row2 button{min-height:44px}
+@media (orientation:landscape){ #rotTip{display:none!important} }
 </style>
 </head>
 <body>
@@ -324,6 +357,10 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       <span><kbd>Shift</kbd> 대시(잠깐 무적, 거미줄 풀기)</span>
     </div>
     <button class="ghost" id="quit">나가기</button>
+    <div id="rotTip" hidden role="status">
+      <span id="rotMsg">휴대폰을 가로로 돌리면 화면이 넓어져서 더 편하게 할 수 있어요.</span>
+      <div class="row2"><button class="go display" id="rotGo" style="font-size:16px;padding:6px">가로로 전환</button><button class="ghost" id="rotNo">닫기</button></div>
+    </div>
     <div id="touch" hidden>
       <div id="stickZone" aria-hidden="true"></div>
       <div id="stick"><div id="knob"></div></div>
@@ -428,31 +465,31 @@ const PARTS = {
     {id:'wings',  name:'용 날개',     note:'속도 8.0, 체력 +5',          speed:8.0, hp:5,  armor:0, fx:{flying:true, dashSpeed:1.3}, lock:'dragon:hard', ab:{n:'비행', d:'지면 공격 피해가 1/4로 줄고 대시 거리 1.3배'}},
   ],
   weapon: [
-    {id:'blaster', name:'블래스터', note:'원거리 연사', kind:'ranged', dmg:10, cd:.45, range:13, pspeed:24,
+    {id:'blaster', name:'블래스터', note:'원거리 연사', kind:'ranged', dmg:8, cd:0.5, range:12, pspeed:24,
       skill:{name:'집중 연사', desc:'0.7초 동안 탄환 9발을 쏟아붓는다', cd:7}},
-    {id:'rocket', name:'로켓 런처', note:'원거리, 강한 한 방', kind:'ranged', dmg:28, cd:1.6, range:17, pspeed:13,
+    {id:'rocket', name:'로켓 런처', note:'원거리, 강한 한 방', kind:'ranged', dmg:28, cd:1.6, range:17, pspeed:15,
       skill:{name:'유도 미사일', desc:'상대를 쫓아가는 미사일 4발을 쏜다', cd:9}},
     {id:'laser', name:'레이저', note:'즉시 명중, 장갑 2 관통', kind:'ranged', dmg:13, cd:.8, range:15, pierce:2,
       skill:{name:'과부하 빔', desc:'0.7초 충전 후 장갑을 무시하는 굵은 빔을 쏜다', cd:9}},
-    {id:'shotgun', name:'샷건', note:'근거리 산탄 6발', kind:'ranged', dmg:5, cd:.95, range:8.5, pspeed:26, pellets:6,
+    {id:'shotgun', name:'샷건', note:'근거리 산탄 6발, 장갑 1 관통', kind:'ranged', pierce:1, close:true, dmg:6, cd:.95, range:8.5, pspeed:26, pellets:6,
       skill:{name:'충격파', desc:'앞쪽 부채꼴을 날려 버리고 기절시킨다', cd:8}},
-    {id:'flamer', name:'화염방사기', note:'근거리 지속 피해', kind:'ranged', dmg:3, cd:.12, range:6.5, pspeed:13,
+    {id:'flamer', name:'화염방사기', note:'근거리 지속 피해, 장갑 무시', kind:'ranged', pierce:3, close:true, dmg:4, cd:.12, range:7.5, pspeed:13,
       skill:{name:'화염 장판', desc:'불덩이를 던져 4초간 타오르는 구역을 만든다', cd:9}},
-    {id:'hammer', name:'해머', note:'근접, 묵직한 일격', kind:'melee', dmg:32, cd:1.05, range:2.4, windup:.28,
+    {id:'hammer', name:'해머', note:'근접, 묵직한 일격, 맞히면 잠깐 기절', kind:'melee', dmg:38, cd:0.9, range:2.4, windup:0.24,
       skill:{name:'지진 강타', desc:'뛰어올라 주변을 내려찍고 기절시킨다', cd:8}},
-    {id:'saw', name:'회전톱', note:'근접, 초고속 연타', kind:'melee', dmg:9, cd:.22, range:2.1, windup:.05,
+    {id:'saw', name:'회전톱', note:'근접, 초고속 연타', kind:'melee', dmg:15, cd:0.2, range:2.5, windup:.05,
       skill:{name:'회오리 돌진', desc:'회전하며 돌진해 연속으로 벤다', cd:7}},
-    {id:'whip', name:'전기 채찍', note:'중거리 근접', kind:'melee', dmg:14, cd:.7, range:3.6, windup:.12,
+    {id:'whip', name:'전기 채찍', note:'중거리 근접', kind:'melee', dmg:17, cd:.7, range:4.4, windup:.12,
       skill:{name:'전기 사슬', desc:'멀리 있는 상대를 끌어오고 기절시킨다', cd:8}},
     {id:'lance', name:'랜스', note:'찌르기, 장갑 2 관통', kind:'melee', dmg:20, cd:.85, range:3.0, windup:.12, pierce:2,
       skill:{name:'돌격 찌르기', desc:'고속으로 돌진해 꿰뚫고 날려 보낸다', cd:7}},
-    {id:'webgun', name:'거미줄 발사기', note:'원거리, 맞히면 감속', kind:'ranged', dmg:8, cd:.5, range:12, pspeed:18, lock:'spider:easy',
+    {id:'webgun', name:'거미줄 발사기', note:'원거리, 맞히면 감속', kind:'ranged', dmg:9, cd:.5, range:12, pspeed:18, lock:'spider:easy',
       skill:{name:'거미줄 그물', desc:'그물을 던져 상대를 묶고 6초간 끈적한 거미줄 지대를 남긴다', cd:8}},
-    {id:'boulder', name:'바위 투척기', note:'원거리, 광역 넉백', kind:'ranged', dmg:22, cd:1.3, range:13, pspeed:14, lock:'golem:easy',
+    {id:'boulder', name:'바위 투척기', note:'원거리, 광역 넉백', kind:'ranged', dmg:24, cd:1.3, range:13, pspeed:18, lock:'golem:easy',
       skill:{name:'낙석', desc:'상대 주변에 바위 5개를 떨어뜨려 잠시 기절시킨다', cd:8}},
-    {id:'dragoncannon', name:'용염포', note:'원거리, 화상', kind:'ranged', dmg:13, cd:.7, range:14, pspeed:20, lock:'dragon:easy',
+    {id:'dragoncannon', name:'용염포', note:'원거리, 화상', kind:'ranged', dmg:8, cd:0.85, range:14, pspeed:20, lock:'dragon:easy',
       skill:{name:'화염 폭풍', desc:'불덩이 3발을 부채꼴로 날려 불바다를 만든다', cd:8}},
-    {id:'railgun', name:'레일건', note:'충전 후 관통 사격', kind:'ranged', dmg:34, cd:1.8, range:22, pierce:3, lock:'mech:normal',
+    {id:'railgun', name:'레일건', note:'충전 후 관통 사격', kind:'ranged', dmg:34, cd:1.95, range:22, pierce:3, lock:'mech:normal',
       skill:{name:'궤도 포격', desc:'상대 위치에 포격 3발을 연달아 떨어뜨린다', cd:9}},
   ],
   head: [
@@ -481,6 +518,8 @@ const DIFF = {
 const DIFF_NAMES = {easy:'쉬움', normal:'보통', hard:'어려움'};
 const SURV = {react:.25, lead:.6, dodge:.9, aggr:.9, jitter:0, skill:1};
 const part = (c,id) => PARTS[c].find(p=>p.id===id);
+const MELEE_BONUS = {atk:1.5, armor:1.5, guard:0.25, speed:0.18, lifesteal:0.25, dashCd:0.75, interrupt:true};
+const CLOSE_BONUS = {guard:0.15, speed:0.1, lifesteal:0.15, dashCd:0.85, interrupt:false};
 const pick = a => a[Math.floor(Math.random()*a.length)];
 
 const ABIL0 = {dashCdMul:1, kbMul:1, dashT:.2, hover:false, steady:false, dashSpeed:1, evade:0, regen:0, stunMul:1, rootMul:1,
@@ -494,6 +533,13 @@ function stats(s){
   st.dmg=W.dmg; st.kind=W.kind; st.weapon=W.id; st.pspeed=W.pspeed||0; st.windup=W.windup||0; st.pierce=W.pierce||0;
   st.pellets=W.pellets||1; st.skill=W.skill; st.skillCd=W.skill.cd*st.skillCdMul; st.long=W.range>=10;
   st.dps=W.dmg*st.pellets/st.cd;
+  st.guard=0; st.lifesteal=0; st.interrupt=false;
+  if(W.kind==='melee' || W.close){
+    const B2 = W.kind==='melee' ? MELEE_BONUS : CLOSE_BONUS;
+    if(B2.atk){ st.atkMul=B2.atk; st.dps*=B2.atk; }
+    if(B2.armor) st.armor=Math.round(st.armor*B2.armor);
+    st.guard=B2.guard; st.speed*=1+B2.speed; st.lifesteal=B2.lifesteal; st.dashCdMul*=B2.dashCd; st.interrupt=B2.interrupt;
+  }
   return st;
 }
 
@@ -1155,7 +1201,7 @@ function updatePreview(dt, t){
   const a = pCam.aspect || 1;
   if(mode==='ai'){
     const d = (gameMode==='raid'?14:11)*Math.max(1, 1.25/a);
-    pCam.position.set(0, gameMode==='raid'?4.2:3.2, d); pCam.lookAt(0,1.4,gameMode==='raid'?-.6:0);
+    pCam.position.set(0, gameMode==='raid'?6.2:3.2, d); pCam.lookAt(0,gameMode==='raid'?1.2:1.4,gameMode==='raid'?-.8:0);
   } else {
     if(!dragging) previewRot += dt*.35;
     pRobot.root.rotation.y = previewRot;
@@ -1210,7 +1256,10 @@ function renderPickers(){
     if(c==='weapon'){
       const sk=part('weapon',spec.weapon).skill;
       const box=document.createElement('div'); box.className='skillbox'; box.style.marginTop='10px';
-      box.innerHTML=`<span class="sn display">필살기: ${sk.name}</span><span class="sc">재사용 ${+st.skillCd.toFixed(1)}초</span><span class="sd">${sk.desc}.</span>`;
+      const W0=part('weapon',spec.weapon), BB = W0.kind==='melee'?MELEE_BONUS : W0.close?CLOSE_BONUS : null;
+      const bonus = BB ? `<span class="sd"><b>${W0.kind==='melee'?'근접 보너스':'근거리 보너스'}:</b> `+(BB.atk?`공격력 ×${BB.atk}, 장갑 ×${BB.armor}, `:'')+`받는 피해 −${Math.round(BB.guard*100)}%, 이동 속도 +${Math.round(BB.speed*100)}%, 대시 재사용 −${Math.round((1-BB.dashCd)*100)}%`+
+        (BB.lifesteal?`, 준 피해의 ${Math.round(BB.lifesteal*100)}% 회복`:'')+(BB.interrupt?', 맞히면 상대의 기술 준비를 끊고 잠깐 느리게 만듦':'')+`.</span>` : '';
+      box.innerHTML=`<span class="sn display">필살기: ${sk.name}</span><span class="sc">재사용 ${+st.skillCd.toFixed(1)}초</span><span class="sd">${sk.desc}.</span>`+bonus;
       g.appendChild(box);
     } else {
       const ab=part(c,spec[c]).ab;
@@ -1491,6 +1540,7 @@ function spawnMini(team, pos, owner, hp, dmg, type='spiderling'){
 }
 
 function startBattle(){
+  setTimeout(()=>updateRotTip(), 0);
   aiTimers.forEach(clearTimeout); aiTimers=[];
   if(B && B.dyn) bScene.remove(B.dyn);
   mode='battle';
@@ -1638,7 +1688,7 @@ function basicAttack(f, aim){
   else if(w==='rocket') shoot(f,m,dir,{dmg:st.dmg, speed:st.pspeed, max:st.range, rocket:true, knock:8, splash:2.3});
   else if(w==='webgun') shoot(f,m,dir,{dmg:st.dmg, speed:st.pspeed, max:st.range, color:0xf4f4f4, size:.2, slow:1.5, knock:0});
   else if(w==='boulder') shoot(f,m,dir,{dmg:st.dmg, speed:st.pspeed, max:st.range, rock:true, splash:2.6, knock:10});
-  else if(w==='dragoncannon') shoot(f,m,dir,{dmg:st.dmg, speed:st.pspeed, max:st.range, size:.24, color:0xff7a20, burn:{dps:4,t:3}, knock:2});
+  else if(w==='dragoncannon') shoot(f,m,dir,{dmg:st.dmg, speed:st.pspeed, max:st.range, size:.24, color:0xff7a20, burn:{dps:2,t:3}, knock:2});
   else if(w==='railgun'){
     telegraph(m,dir,st.range,.08,glowOf(f),.35);
     f.cast={t:.35, max:.35, slow:.3, fn:()=>{ beam(f,dir,{dmg:st.dmg, range:st.range, width:.45, pierce:st.pierce, knock:6, color:glowOf(f), through:true}); if(isMine(f)) B.shake+=.15; }};
@@ -1647,13 +1697,13 @@ function basicAttack(f, aim){
     for(let i=0;i<st.pellets;i++) shoot(f,m,rotY(dir,(i/(st.pellets-1)-.5)*.5+(Math.random()-.5)*.06),
       {dmg:st.dmg, speed:st.pspeed*(.9+Math.random()*.2), max:st.range, size:.1, color:0xffe08a, knock:1.2});
   }
-  else if(w==='flamer') shoot(f,m,rotY(dir,(Math.random()-.5)*.28),{dmg:st.dmg, speed:st.pspeed*(.85+Math.random()*.3), max:st.range, flame:true, quiet:true, knock:0});
+  else if(w==='flamer') shoot(f,m,rotY(dir,(Math.random()-.5)*.28),{dmg:st.dmg, speed:st.pspeed*(.85+Math.random()*.3), max:st.range, flame:true, quiet:true, knock:0, pierce:st.pierce});
   else if(w==='laser'){
     telegraph(m,dir,st.range,.06,glowOf(f),.18);
     f.cast={t:.18, max:.18, slow:.6, fn:()=>beam(f,dir,{dmg:st.dmg, range:st.range, width:.3, pierce:st.pierce, knock:2, color:glowOf(f)})};
   } else {
     const knock={hammer:15,saw:2.5,whip:4,lance:6}[w];
-    f.pendingHit={t:st.windup, dmg:st.dmg, range:st.range, knock, pierce:st.pierce};
+    f.pendingHit={t:st.windup, dmg:st.dmg, range:st.range, knock, pierce:st.pierce, stun:w==='hammer'?0.35:0};
   }
   if(st.kind==='ranged') f.recoil=1;
 }
@@ -1729,6 +1779,7 @@ const geoCache={};
 const geo=(k,fn)=>geoCache[k]||(geoCache[k]=fn());
 function shoot(f,pos,dir,o){
   let g, col=o.color||0xffd27a;
+  if(o.pierce===undefined && !o.fireball && f.st) o.pierce=f.st.pierce;
   if(f.st.homingShots && !o.flame && !o.fireball && !o.homing){ o.homing=true; o.hRate=1.3; }
   if(o.rock){ g=geo('rock',()=>new THREE.DodecahedronGeometry(.35)); col=0x8a7a5c; }
   else if(o.rocket) g=geo('r',()=>new THREE.SphereGeometry(.22,10,8));
@@ -1871,7 +1922,8 @@ function hit(t, raw, src, o={}){
   if(t.st.flying && o.ground) raw*=.25;
   else if(t.st.hover && o.ground) raw*=.5;
   if(t.harden) raw*=.15;
-  let mul=(src.dmgMul||1)*(o.mult||1), crit=false, ambush=false;
+  if(t.st.guard) raw*=1-t.st.guard;
+  let mul=(src.dmgMul||1)*(o.mult||1)*(o.noThorns?1:(src.st.atkMul||1)), crit=false, ambush=false;
   if(src.st.crit && Math.random()<src.st.crit){ mul*=2; crit=true; }
   if(!o.quiet && src.stealthT>0 && src.st.cloak){ mul*=1.5; src.stealthT=0; ambush=true; }
   raw*=mul;
@@ -1882,6 +1934,11 @@ function hit(t, raw, src, o={}){
   t.hp=Math.max(0,t.hp-dmg); t.flash=.15; t.sinceHit=0;
   const total=dmg+absorbed;
   src.dealt+=total; src.threat+=total;
+  if(src.st.lifesteal && (o.melee || (src.st.kind!=='melee' && !o.noSteal)) && src.alive && src!==t) heal(src, total*src.st.lifesteal);
+  if(o.melee && src.st.interrupt && t.ctrl!=='boss'){
+    if(t.cast || t.burst || t.charge){ t.cast=null; t.burst=null; t.charge=null; t.spin=0; t.jumpY=0; floatText(t,'끊김','dodge'); }
+    t.slowT=Math.max(t.slowT||0, 0.6);
+  }
   if(src.ctrl==='mini' && src.owner) src.owner.dealt+=total;
   if(o.knock) t.kb.addScaledVector(flatDir(src.pos,t.pos), o.knock*t.st.kbMul);
   if(o.stun) stun(t,o.stun*t.st.stunMul);
@@ -2103,7 +2160,7 @@ function tickFighter(f, dt){
       const t=f.target, fwd=new V3(Math.sin(f.face),0,Math.cos(f.face));
       if(t && t.alive){
         const d=t.pos.clone().sub(f.pos).setY(0);
-        if(surf(f,t)<=h.range+1.0 && fwd.dot(d.normalize())>.45) hit(t,h.dmg,f,{knock:h.knock, pierce:h.pierce, melee:true});
+        if(surf(f,t)<=h.range+1.3 && fwd.dot(d.normalize())>0.15) hit(t,h.dmg,f,{knock:h.knock, pierce:h.pierce, melee:true, stun:h.stun});
       }
       if(f.st.weapon==='whip') spray(muzzlePos(f), fwd, .4, 6, 0x8fd3ff, 6, .25);
     }
@@ -2955,7 +3012,7 @@ function updateBattle(rdt){
     if(!B.over) for(const e of foes){ const rel=e.pos.clone().sub(pr.mesh.position).setY(0); if(rel.length()<e.radius+extra && e.jumpY<3){ tgt=e; break; } }
     let done=false;
     if(tgt){
-      const ok = pr.dmg>0 ? hit(tgt, pr.dmg, pr.owner, {knock:pr.knock, quiet:pr.quiet, burn:pr.burn}) : true;
+      const ok = pr.dmg>0 ? hit(tgt, pr.dmg, pr.owner, {knock:pr.knock, quiet:pr.quiet, burn:pr.burn, pierce:pr.pierce}) : true;
       if(pr.splash) for(const e of foes){ if(e!==tgt && e.alive && e.pos.clone().sub(pr.mesh.position).setY(0).length()<pr.splash+e.radius-1.1) hit(e, Math.round(pr.dmg*.5), pr.owner, {knock:5}); }
       if(pr.rock) burst(pr.mesh.position, 0x8a7a5c, 14, 7, .5);
       if(ok && pr.slow) applySlow(tgt, pr.slow);
@@ -3075,6 +3132,24 @@ function applyCtrl(){
   document.querySelectorAll('.kbonly').forEach(k=>k.hidden=t);
 }
 applyCtrl();
+/* 가로 화면 안내 */
+let rotDismissed = load('rb-rotdismiss', false);
+function touchMode(){ return ctrl==='touch' || (ctrl==='auto' && coarse); }
+function updateRotTip(){
+  const show = mode==='battle' && touchMode() && !rotDismissed && matchMedia('(orientation: portrait)').matches;
+  $('#rotTip').hidden = !show;
+}
+matchMedia('(orientation: portrait)').addEventListener('change', updateRotTip);
+async function goLandscape(){
+  const el=document.documentElement;
+  try{ if(!document.fullscreenElement && el.requestFullscreen) await el.requestFullscreen({navigationUI:'hide'}); }catch(e){}
+  try{ await screen.orientation.lock('landscape'); updateRotTip(); return; }catch(e){}
+  $('#rotMsg').textContent='이 브라우저에서는 자동으로 돌릴 수 없어요. 휴대폰을 직접 가로로 돌려 주세요. 화면이 안 돌아가면 휴대폰의 세로 고정(자동 회전 끔)을 풀어 주세요.';
+  $('#rotGo').hidden=true;
+}
+$('#rotGo').addEventListener('click', goLandscape);
+$('#rotNo').addEventListener('click', ()=>{ rotDismissed=true; save('rb-rotdismiss', true); updateRotTip(); });
+document.addEventListener('fullscreenchange', ()=>{ if(!document.fullscreenElement){ try{ screen.orientation.unlock(); }catch(e){} } });
 {
   const zone=$('#stickZone'), stick=$('#stick'), knob=$('#knob'); let id=null, cx=0, cy=0;
   const rad=()=>stick.offsetWidth/2;
