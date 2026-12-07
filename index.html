@@ -399,28 +399,28 @@ const BOSSES = {
   spider:{name:'거미 여왕 아라크나', short:'거미 여왕', model:'spider', color:'#3A2B4D', p2color:'#5E1F3A', radius:2.6, armor:2, speed:[3.2,4.3], minion:'spiderling',
     hp:{easy:1500, normal:2000, hard:2600}, titles:{easy:'둥지 입구', normal:'깊은 둥지', hard:'여왕의 방'},
     rewards:{easy:['weapon','webgun'], normal:['head','brood'], hard:['body','cloak']},
-    p1:['acid','pounce','webShot','brood','charge','acidRain'], p2:['hide','webTrap','stomp','spiral','hide','spiral','webTrap','stomp'],
+    p1:['acid','pounce','webShot','brood','charge','acidRain'], p2:['hide','webTrap','stomp','spiral','hide','spiral','webTrap','stomp'], s2:['poisonCloud'], s3:['webNet'],
     rage:'여왕의 분노', rageSub:'은신 기습, 거미줄 덫, 산성 소용돌이, 연계 공격이 시작됩니다',
     intro:'거미줄로 묶고 덮치는 거미. 새끼 거미를 부르고, 분노하면 모습을 감췄다가 기습한다.',
     tip:'하얀 거미줄에 묶이면 바로 대시를 연타한다. 묶인 뒤에는 덮치기가 이어진다.'},
   golem:{name:'고대 골렘 테라', short:'골렘', model:'golem', color:'#7D7268', p2color:'#5A3A2A', radius:2.8, armor:4, speed:[2.6,3.4], minion:'stoneling',
     hp:{easy:1800, normal:2400, hard:3100}, titles:{easy:'무너진 신전', normal:'지하 채석장', hard:'대지의 심장'},
     rewards:{easy:['weapon','boulder'], normal:['legs','pillar'], hard:['body','golemcore']},
-    p1:['g_slam','g_fissure','g_quake','g_throw','g_rain','g_leap','g_summon'], p2:['g_harden','g_spin','g_spin','g_quake','g_fissure'],
+    p1:['g_slam','g_fissure','g_quake','g_throw','g_rain','g_leap','g_summon'], p2:['g_harden','g_spin','g_spin','g_quake','g_fissure'], s2:['g_pillars'], s3:['g_collapse'],
     rage:'대지의 각성', rageSub:'암석화, 회전 강타, 이중 균열이 시작됩니다',
     intro:'장갑이 두껍고 느리지만 한 방이 크다. 땅을 가르는 균열과 지진, 낙석으로 공간을 지운다.',
     tip:'장갑 4라서 관통 무기(레이저, 랜스, 레일건)가 잘 듣는다. 암석화 중에는 공격보다 피하기에 집중한다.'},
   dragon:{name:'화염룡 이그니스', short:'화염룡', model:'dragon', color:'#8A2A1E', p2color:'#C2401A', radius:2.8, armor:2, speed:[3.6,4.6], minion:'whelp',
     hp:{easy:1600, normal:2200, hard:2800}, titles:{easy:'잿빛 둥지', normal:'용암 협곡', hard:'불꽃 왕좌'},
     rewards:{easy:['weapon','dragoncannon'], normal:['head','dragonhelm'], hard:['legs','wings']},
-    p1:['d_breath','d_fireball','d_tail','d_dive','d_meteor','d_whelps'], p2:['d_sweep','d_inferno','d_sweep','d_dive','d_inferno'],
+    p1:['d_breath','d_fireball','d_tail','d_dive','d_meteor','d_whelps'], p2:['d_sweep','d_inferno','d_sweep','d_dive','d_inferno'], s2:['d_firewall'], s3:['d_rings'],
     rage:'용의 격노', rageSub:'화염 회전과 불바다가 시작됩니다. 불바다 때는 초록 원 안으로',
     intro:'모든 공격에 화상이 붙고 바닥에 불이 남는다. 하늘로 날아올라 급강하하고, 격노하면 경기장 전체를 불태운다.',
     tip:'화상과 불 장판이 쌓이니 호버나 날개처럼 지면 피해를 줄이는 하체가 좋다. 불바다 예고가 뜨면 초록 원으로 달린다.'},
   mech:{name:'기간트 MK-X', short:'기간트', model:'mech', color:'#56606E', p2color:'#7A2E36', radius:2.6, armor:3, speed:[3.4,4.4], minion:'drone',
     hp:{easy:1700, normal:2300, hard:3000}, titles:{easy:'폐공장', normal:'격납고', hard:'관제탑'},
     rewards:{easy:['head','targeting'], normal:['weapon','railgun'], hard:['body','titan']},
-    p1:['m_gatling','m_missiles','m_punch','m_laser','m_drones','m_emp','m_charge'], p2:['m_orbital','m_orbital','m_laser','m_punch'],
+    p1:['m_gatling','m_missiles','m_punch','m_laser','m_drones','m_emp','m_charge'], p2:['m_orbital','m_orbital','m_laser','m_punch'], s2:['m_cross'], s3:['m_bullethell'],
     rage:'오버드라이브', rageSub:'궤도 포격, 쌍 레이저, 쌍 로켓 펀치가 시작됩니다',
     intro:'탄막과 레이저로 몰아붙이는 거대 로봇. 드론을 뿌리고 EMP로 기절시키며, 과열되면 궤도 포격으로 경기장을 격자로 가른다.',
     tip:'EMP 파동은 기절을 거니 대시로 넘는다. 궤도 포격은 세로줄 다음 가로줄이 떨어진다.'},
@@ -436,7 +436,7 @@ const MINIONS = {
 };
 const RAID_TIME = 300;
 const LIVES = 3;
-const RAID_DASH_CD = 0.4;
+const RAID_DASH_CD = 0.3;
 const SLOT = {body:'몸체', legs:'하체', weapon:'무기', head:'머리'};
 
 /* ---------- 부품 데이터 ---------- */
@@ -486,7 +486,7 @@ const PARTS = {
       skill:{name:'돌격 찌르기', desc:'고속으로 돌진해 꿰뚫고 날려 보낸다', cd:7}},
     {id:'webgun', name:'거미줄 발사기', note:'원거리, 맞히면 감속', kind:'ranged', dmg:9, cd:.5, range:12, pspeed:18, lock:'spider:easy',
       skill:{name:'거미줄 그물', desc:'그물을 던져 상대를 묶고 6초간 끈적한 거미줄 지대를 남긴다', cd:8}},
-    {id:'boulder', name:'바위 투척기', note:'원거리, 광역 넉백', kind:'ranged', dmg:24, cd:1.3, range:13, pspeed:18, lock:'golem:easy',
+    {id:'boulder', name:'바위 투척기', note:'원거리, 광역 넉백', kind:'ranged', dmg:22, cd:1.35, range:13, pspeed:18, lock:'golem:easy',
       skill:{name:'낙석', desc:'상대 주변에 바위 5개를 떨어뜨려 잠시 기절시킨다', cd:8}},
     {id:'dragoncannon', name:'용염포', note:'원거리, 화상', kind:'ranged', dmg:8, cd:0.85, range:14, pspeed:20, lock:'dragon:easy',
       skill:{name:'화염 폭풍', desc:'불덩이 3발을 부채꼴로 날려 불바다를 만든다', cd:8}},
@@ -1414,7 +1414,7 @@ function renderStageBox(){
     sg.appendChild(b);
   }
   const S=STAGE_BASE[raidStage], [rc,rid]=D.rewards[raidStage], rp=part(rc,rid), key=raidBoss+':'+raidStage;
-  $('#stageInfo').innerHTML=`<b>${D.name}, ${STAGE_N[raidStage]} ${D.titles[raidStage]}.</b> ${D.intro} 체력 ${D.hp[raidStage]}, 장갑 ${D.armor}, 공격력 ${Math.round(S.m*100)}%, 패턴 속도 ${Math.round(S.spd*100)}%, 체력 ${Math.round(S.p2*100)}%부터 ${D.rage}. 목숨은 모두 ${LIVES}개씩이고 내 목숨을 다 잃으면 실패. 레이드에서는 대시 재사용 시간이 ${Math.round((1-RAID_DASH_CD)*100)}% 줄어듦. 클리어 보상: <b style="display:inline">${rp.name}</b>(${SLOT[rc]}).`+
+  $('#stageInfo').innerHTML=`<b>${D.name}, ${STAGE_N[raidStage]} ${D.titles[raidStage]}.</b> ${D.intro} 체력 ${D.hp[raidStage]}, 장갑 ${D.armor}, 공격력 ${Math.round(S.m*100)}%, 패턴 속도 ${Math.round(S.spd*100)}%, 체력 ${Math.round(S.p2*100)}%부터 ${D.rage}. ${raidStage!=='easy'?`이 단계 전용 패턴: ${(raidStage==='hard'?D.s2.concat(D.s3):D.s2).map(n=>PATTERNS[n].label).join(', ')}. `:''}목숨은 모두 ${LIVES}개씩이고 내 목숨을 다 잃으면 실패. 레이드에서는 대시 재사용 시간이 ${Math.round((1-RAID_DASH_CD)*100)}% 줄어듦. 클리어 보상: <b style="display:inline">${rp.name}</b>(${SLOT[rc]}).`+
     (unlocks[key]?` 이미 클리어함${raidRec.stages[key]?`, 최고 기록 ${fmtTime(raidRec.stages[key])}`:''}.`:'');
   $('#tagR').textContent=`${D.short} ${STAGE_N[raidStage]}`;
 }
@@ -1688,7 +1688,7 @@ function basicAttack(f, aim){
   if(w==='blaster') shoot(f,m,dir,{dmg:st.dmg, speed:st.pspeed, max:st.range, color:glowOf(f)});
   else if(w==='rocket') shoot(f,m,dir,{dmg:st.dmg, speed:st.pspeed, max:st.range, rocket:true, knock:8, splash:2.3});
   else if(w==='webgun') shoot(f,m,dir,{dmg:st.dmg, speed:st.pspeed, max:st.range, color:0xf4f4f4, size:.2, slow:1.5, knock:0});
-  else if(w==='boulder') shoot(f,m,dir,{dmg:st.dmg, speed:st.pspeed, max:st.range, rock:true, splash:2.6, knock:10});
+  else if(w==='boulder') shoot(f,m,dir,{dmg:st.dmg, speed:st.pspeed, max:st.range, rock:true, splash:2.5, knock:10});
   else if(w==='dragoncannon') shoot(f,m,dir,{dmg:st.dmg, speed:st.pspeed, max:st.range, size:.24, color:0xff7a20, burn:{dps:2,t:3}, knock:2});
   else if(w==='railgun'){
     telegraph(m,dir,st.range,.08,glowOf(f),.35);
@@ -1741,7 +1741,7 @@ function useSkill(f, aim){
       const P=t.pos.clone();
       for(let i=0;i<5;i++){
         const q=clampArena(P.clone().add(i===0?new V3():rotY(new V3(0,0,2.4),i*1.257)),1);
-        strikeCircle(f, q, 2.2, .7+i*.12, 20, {stun:.3, knock:6, dust:0x8a7a5c, color:0x8a7a5c});
+        strikeCircle(f, q, 2.2, .7+i*.12, 18, {stun:.3, knock:6, dust:0x8a7a5c, color:0x8a7a5c});
         fxArc(m, q, .7+i*.12, .45, 0x7d7268);
       }
       break;
@@ -1838,11 +1838,12 @@ function slam(f, o){
   B.shake+=.4;
   for(const t of enemiesOf(f)) if(surf(f,t)<=o.r+1) hit(t,o.dmg,f,{knock:o.knock, stun:o.stun, melee:true, ground:true});
 }
-function addZone(pos, owner){
-  const mesh=new THREE.Mesh(geo('zone',()=>new THREE.CircleGeometry(3,40)), new THREE.MeshBasicMaterial({color:0xff6a20, transparent:true, opacity:.4, depthWrite:false}));
+function addZone(pos, owner, o={}){
+  const r=o.r||3, col=o.color||0xff6a20;
+  const mesh=new THREE.Mesh(geo('zone'+r,()=>new THREE.CircleGeometry(r,40)), new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:.4, depthWrite:false}));
   mesh.rotation.x=-Math.PI/2; mesh.position.set(pos.x,.04,pos.z); B.dyn.add(mesh);
-  B.zones.push({kind:'fire', mesh, pos:new V3(pos.x,0,pos.z), r:3, life:4, tick:0, owner});
-  burst(new V3(pos.x,.5,pos.z), 0xff7a20, 20, 7, .6);
+  B.zones.push({kind:'fire', mesh, pos:new V3(pos.x,0,pos.z), r, life:o.life||4, tick:0, owner, dps:o.dps||6, pcol:o.pcol||null});
+  burst(new V3(pos.x,.5,pos.z), o.pcol||0xff7a20, 20, 7, .6);
 }
 function addWebZone(pos, owner, r=3, life=6){
   const g=new THREE.Group(); g.position.set(pos.x,.05,pos.z);
@@ -2291,7 +2292,7 @@ function aiThink(f, dt){
     }
   }
   for(const z of B.zones){
-    if(z.kind!=='web' || z.owner.team===f.team) continue;
+    if(z.owner.team===f.team) continue;
     const rel=f.pos.clone().sub(z.pos).setY(0), dd=rel.length();
     if(dd<z.r+.8){ danger=true; esc.addScaledVector(dd<.01?new V3(1,0,0):rel.normalize(), 1); }
   }
@@ -2436,6 +2437,7 @@ function strikeCircle(b, pos, r, t, dmg, o={}){
       if(hit(m,dmg,b,o) && o.root) applyRoot(m,o.root);
     }
     if(o.fire) addZone(pos,b);
+    if(o.zone) addZone(pos,b,o.zone);
     if(o.webZone) addWebZone(pos,b,r,8);
   }});
 }
@@ -2445,7 +2447,7 @@ function strikeLine(b, from, dir, len, w, t, dmg, o={}){
     B.shake+=o.shake??.2;
     for(const m of B.fighters){
       if(!m.alive || m.team===b.team || !inLine(m,from,dir,len,w)) continue;
-      hit(m,dmg,b,o);
+      if(hit(m,dmg,b,o) && o.root) applyRoot(m,o.root);
     }
     if(o.fireLine) for(let k=3;k<len;k+=5) addZone(from.clone().addScaledVector(dir,k),b);
   }});
@@ -2616,7 +2618,7 @@ const PATTERNS = {
     act.t=2.0; act.faceT=true;
     act.stream={every:.14/X.sp, cd:0, fire:(b,act,t)=>{
       const m=muzzlePos(b), aim=t.pos.clone().addScaledVector(t.vel, m.distanceTo(t.pos)/21*.7), base=flatDir(m,aim);
-      for(const off of [-.22,0,.22]) shoot(b,m,rotY(base,off+(Math.random()-.5)*.1),{dmg:4.5*X.M, speed:21, max:26, size:.26, color:0x8bff5a, knock:2});
+      for(const off of [-.22,0,.22]) shoot(b,m,rotY(base,off+(Math.random()-.5)*.1),{dmg:3.5*X.M, speed:21, max:26, size:.26, color:0x8bff5a, knock:2});
     }};
   }},
   pounce:{label:'덮치기', start:(b,act,t,X)=>{
@@ -2743,11 +2745,11 @@ const PATTERNS = {
   }},
   d_inferno:{label:'불바다', start:(b,act,t,X)=>{
     const T=2.6/Math.min(1.3,X.sp); act.t=T+.3;
-    const n = X.key==='hard' ? 2 : 3, spots=[];
+    const n = {easy:7, normal:6, hard:5}[X.key], spots=[];
     let tries=0;
-    while(spots.length<n && tries++<60){
-      const a=Math.random()*6.28, r=5+Math.random()*6, p=new V3(Math.sin(a)*r,0,Math.cos(a)*r);
-      if(spots.every(s=>s.distanceTo(p)>7) && p.distanceTo(b.pos)>5) spots.push(p);
+    while(spots.length<n && tries++<400){
+      const a=Math.random()*6.28, r=3+Math.random()*10, p=new V3(Math.sin(a)*r,0,Math.cos(a)*r);
+      if(spots.every(s=>s.distanceTo(p)>6) && p.distanceTo(b.pos)>4.5) spots.push(p);
     }
     addDanger({type:'circle', pos:new V3(), r:ARENA_R+1, t:T, team:'B', visualOnly:true});
     for(const p of spots) addDanger({type:'safe', pos:p, r:3.2, t:T, team:'B'});
@@ -2757,6 +2759,64 @@ const PATTERNS = {
       B.shake+=.9;
     }});
     return '불바다 (초록 원 안으로 피하라)';
+  }},
+
+  /* 단계별 추가 패턴 */
+  poisonCloud:{label:'독 안개', start:(b,act,t,X)=>{
+    act.t=1.0; const bots=teamBots(); const n=X.key==='hard'?5:4;
+    for(let i=0;i<n;i++){
+      const p = i<bots.length ? bots[i].pos.clone() : new V3((Math.random()-.5)*ARENA_R*1.4,0,(Math.random()-.5)*ARENA_R*1.4);
+      clampArena(p,1.5);
+      strikeCircle(b,p,3,(1.0+i*.15)/X.sp,8*X.M,{color:0x8bff5a, dust:0x8bff5a, shake:.05, zone:{color:0x5fd13a, pcol:0x8bff5a, life:5, dps:3*X.M, r:3}});
+    }
+    act.custom=(b)=>{ if(Math.random()<.7) burst(b.pos.clone().setY(3),0x8bff5a,2,6,.5); };
+  }},
+  webNet:{label:'거미줄 그물망', start:(b,act,t,X)=>{
+    const T=1.2/X.sp; act.t=T+.75; const c=t.pos.clone(), off=Math.random()*Math.PI;
+    const lines=(a)=>{ const dir=new V3(Math.sin(a),0,Math.cos(a)), side=rotY(dir,Math.PI/2);
+      for(const k of [-6,0,6]){ const from=c.clone().addScaledVector(side,k).addScaledVector(dir,-ARENA_R-2);
+        strikeLine(b,from,dir,2*ARENA_R+4,2.2,T,10*X.M,{root:X.ST.root*.6, color:0xffffff, dust:0xffffff, shake:.05}); } };
+    lines(off); act.at.push({time:.6, fn:()=>lines(off+Math.PI/2)});
+  }},
+  g_pillars:{label:'솟구치는 바위', start:(b,act,t,X)=>{
+    act.t=1.4; act.lockMove=true; faceTo(b,t);
+    const dir=flatDir(b.pos,t.pos), n=X.key==='hard'?9:7;
+    for(let i=0;i<n;i++){ const p=clampArena(b.pos.clone().addScaledVector(dir,b.radius+1.2+i*2.3),1);
+      strikeCircle(b,p,1.9,(.55+i*.13)/X.sp,20*X.M,{stun:.6, knock:8, dust:0x8a7a5c, color:0xd9a25a, shake:.12}); }
+    if(X.key==='hard') for(const s of [-1,1]){ const d2=rotY(dir,s*.5);
+      for(let i=0;i<6;i++){ const p=clampArena(b.pos.clone().addScaledVector(d2,b.radius+1.2+i*2.3),1);
+        strikeCircle(b,p,1.7,(.75+i*.13)/X.sp,22*X.M,{stun:.5, knock:6, dust:0x8a7a5c, color:0xd9a25a, shake:.05}); } }
+  }},
+  g_collapse:{label:'천장 붕괴', start:(b,act,t,X)=>{
+    const T=1.7/Math.min(1.3,X.sp); act.t=T+.3;
+    for(const m of teamBots()) strikeCircle(b,clampArena(m.pos.clone(),2),6,T,48*X.M,{stun:1, knock:10, dust:0x8a7a5c, color:0xd9a25a, shake:.9});
+    rain(b,6,2,18*X.M,X.sp,{knock:4, color:0xd9a25a, dust:0x8a7a5c, arc:0x7d7268});
+    return '천장 붕괴 (큰 원 밖으로)';
+  }},
+  d_firewall:{label:'화염 벽', start:(b,act,t,X)=>{
+    const T=1.1/X.sp; act.t=T+1.0; const a=Math.random()*Math.PI, dir=new V3(Math.sin(a),0,Math.cos(a)), side=rotY(dir,Math.PI/2);
+    const gap=Math.floor(Math.random()*5);
+    const wave=(shift,delay)=>{ for(let k=0;k<5;k++){ if(k===((gap+shift)%5)) continue; const from=side.clone().multiplyScalar((k-2)*6.5).addScaledVector(dir,-ARENA_R-2);
+      act.at.push({time:delay, fn:()=>strikeLine(b,from,dir,2*ARENA_R+4,3.4,T,28*X.M,{burn:FIRE, color:0xff7a20, dust:0xff7a20, fireLine:k%2===0, shake:.08})}); } };
+    wave(0,0); if(X.key==='hard') wave(2,.8);
+    return X.key==='hard'?'화염 벽 2연속 (빈 줄로)':'화염 벽 (빈 줄로)';
+  }},
+  d_rings:{label:'화염 고리', start:(b,act,t,X)=>{
+    wavesStart(b,act,3,.8/X.sp,20*X.M,{color:0xff7a20, burn:{dps:4,t:3}});
+  }},
+  m_cross:{label:'십자 레이저', start:(b,act,t,X)=>{
+    const T=.95/X.sp; act.t=T+1.2; const c=t.pos.clone();
+    const cross=(a)=>{ for(const d of [0,Math.PI/2]){ const dir=new V3(Math.sin(a+d),0,Math.cos(a+d));
+      strikeLine(b,c.clone().addScaledVector(dir,-ARENA_R-2),dir,2*ARENA_R+4,2.8,T,30*X.M,{knock:8, color:0xff4d6d, dust:0xff4d6d, shake:.1}); } };
+    cross(0); act.at.push({time:.6, fn:()=>cross(Math.PI/4)});
+  }},
+  m_bullethell:{label:'탄막 폭주', start:(b,act,t,X)=>{
+    act.t=2.6; act.lockMove=true; let k=0;
+    act.stream={every:.42/X.sp, cd:0, fire:(b)=>{
+      const n=18, off=(k++%2)*Math.PI/n;
+      for(let i=0;i<n;i++){ const a=off+i*Math.PI*2/n, d=new V3(Math.sin(a),0,Math.cos(a)); const o=b.pos.clone().addScaledVector(d,2.6); o.y=2;
+        shoot(b,o,d,{dmg:10*X.M, speed:9, max:24, size:.28, color:0xffd040, knock:2}); }
+    }};
   }},
 
   /* 거대 로봇 */
@@ -2849,6 +2909,8 @@ function startAct(b){
     S.forcedTarget=null;
   } else {
     let pool = S.phase===1 ? D.p1 : D.p1.concat(D.p2);
+    const extra = ST.key==='hard' ? D.s2.concat(D.s3) : ST.key==='normal' ? D.s2 : [];
+    for(const e of extra) pool = pool.concat([e,e]);
     if(enemyMinis()>=6) pool=pool.filter(n=>!PATTERNS[n].summon);
     do name=pick(pool); while(name===S.last && pool.length>1);
   }
@@ -3043,11 +3105,11 @@ function updateBattle(rdt){
       z.mesh.material.opacity=.4*Math.min(1,z.life)*(.8+Math.sin(B.t*12)*.2);
       if(Math.random()<.8){
         const a2=Math.random()*Math.PI*2, rr=Math.sqrt(Math.random())*z.r;
-        addParticle(new V3(z.pos.x+Math.cos(a2)*rr,.1,z.pos.z+Math.sin(a2)*rr), new V3(0,2+Math.random()*2,0), Math.random()<.5?0xff7a20:0xffc060, .5, false);
+        addParticle(new V3(z.pos.x+Math.cos(a2)*rr,.1,z.pos.z+Math.sin(a2)*rr), new V3(0,2+Math.random()*2,0), z.pcol||(Math.random()<.5?0xff7a20:0xffc060), .5, false);
       }
       if(z.tick<=0){
         z.tick=.3;
-        if(!B.over) for(const e of B.fighters) if(e.alive && !e.hidden && e.team!==z.owner.team && e.pos.distanceTo(z.pos)<z.r+e.radius-.5) hit(e, 6, z.owner, {quiet:true, ground:true});
+        if(!B.over) for(const e of B.fighters) if(e.alive && !e.hidden && e.team!==z.owner.team && e.pos.distanceTo(z.pos)<z.r+e.radius-.5) hit(e, z.dps||6, z.owner, {quiet:true, ground:true});
       }
       if(z.life<=0){ B.dyn.remove(z.mesh); z.mesh.material.dispose(); return false; }
     } else {
